@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taller IA Aplicada · Informe 2 Consultoría</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0f0f;
+    --paper: #f5f0e8;
+    --accent: #d4400a;
+    --accent2: #1a4f7a;
+    --mid: #5a5a5a;
+    --line: #c8c0b0;
+    --highlight: #fce97e;
+    --card: #ffffff;
+    --tag-bg: #0f0f0f;
+    --tag-fg: #f5f0e8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 3.5rem 2rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: 'IA';
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 18rem;
+    color: rgba(255,255,255,0.04);
+    position: absolute;
+    right: -2rem;
+    top: -3rem;
+    line-height: 1;
+    user-select: none;
+  }
+  .header-tag {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    margin-bottom: 1.2rem;
+  }
+  header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 800;
+    line-height: 1.1;
+    max-width: 700px;
+  }
+  header h1 span { color: var(--highlight); }
+  .header-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 1.8rem;
+    font-size: 0.85rem;
+    color: rgba(245,240,232,0.6);
+    font-weight: 300;
+  }
+  .header-meta strong { color: var(--paper); font-weight: 500; }
+
+  /* ── NAV TIMELINE ── */
+  .nav-bar {
+    background: var(--accent2);
+    padding: 0 1rem;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-bar::-webkit-scrollbar { display: none; }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(255,255,255,0.6);
+    font-family: 'Syne', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    padding: 0.9rem 1.2rem;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    text-transform: uppercase;
+  }
+  .nav-item:hover, .nav-item.active {
+    color: white;
+    border-bottom-color: var(--highlight);
+  }
+  .nav-item .num {
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+    width: 20px; height: 20px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.65rem;
+  }
+  .nav-item.active .num { background: var(--highlight); color: var(--ink); }
+
+  /* ── MAIN ── */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: 3.5rem;
+    display: none;
+  }
+  .section.visible { display: block; }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.2rem;
+    margin-bottom: 1.8rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--line);
+  }
+  .section-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--line);
+    line-height: 1;
+    min-width: 3rem;
+  }
+  .section-title-block h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+  }
+  .section-title-block .duration {
+    font-size: 0.78rem;
+    color: var(--accent);
+    font-weight: 500;
+    margin-top: 0.2rem;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent2);
+    padding: 1.4rem 1.6rem;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+  .card.accent { border-left-color: var(--accent); }
+  .card.green { border-left-color: #2a7a4f; }
+  .card.yellow { border-left-color: #c8a800; }
+
+  .card-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 0.5rem;
+  }
+  .card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .card p, .card li {
+    font-size: 0.88rem;
+    color: #333;
+    line-height: 1.65;
+  }
+  .card ul { padding-left: 1.1rem; }
+  .card li { margin-bottom: 0.3rem; }
+
+  /* ── PROMPT BOX ── */
+  .prompt-box {
+    background: #1a1a1a;
+    color: #e0e0e0;
+    border-radius: 0;
+    padding: 1.2rem 1.5rem;
+    margin: 1rem 0;
+    font-family: 'DM Mono', 'Courier New', monospace;
+    font-size: 0.82rem;
+    line-height: 1.7;
+    position: relative;
+    border-left: 3px solid var(--highlight);
+  }
+  .prompt-box::before {
+    content: 'PROMPT EJEMPLO';
+    display: block;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--highlight);
+    margin-bottom: 0.7rem;
+  }
+  .prompt-box .variable {
+    color: #7dd3fc;
+    font-style: italic;
+  }
+
+  /* ── ETHICS BOX ── */
+  .ethics-box {
+    background: #fff8e6;
+    border: 1px solid #f0d060;
+    border-left: 4px solid #c8a800;
+    padding: 1.2rem 1.5rem;
+    margin: 1rem 0;
+  }
+  .ethics-box .ethics-icon {
+    font-size: 1.2rem;
+    margin-bottom: 0.4rem;
+  }
+  .ethics-box h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: #7a5500;
+  }
+  .ethics-box p, .ethics-box li {
+    font-size: 0.83rem;
+    color: #5a4000;
+    line-height: 1.6;
+  }
+  .ethics-box ul { padding-left: 1.1rem; }
+
+  /* ── DO / DON'T ── */
+  .dos-donts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1rem 0;
+  }
+  @media (max-width: 600px) { .dos-donts { grid-template-columns: 1fr; } }
+  .do-box, .dont-box {
+    padding: 1.1rem 1.3rem;
+    border-radius: 0;
+  }
+  .do-box { background: #e8f5ee; border-left: 4px solid #2a7a4f; }
+  .dont-box { background: #fdecea; border-left: 4px solid #c0392b; }
+  .do-box h4 { color: #1a5a35; font-family: 'Syne', sans-serif; font-size: 0.8rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .dont-box h4 { color: #8b1a1a; font-family: 'Syne', sans-serif; font-size: 0.8rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .do-box li, .dont-box li { font-size: 0.82rem; line-height: 1.6; margin-bottom: 0.25rem; }
+  .do-box ul, .dont-box ul { padding-left: 1rem; }
+
+  /* ── TIMELINE STEPS ── */
+  .steps { margin: 1rem 0; }
+  .step {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+    align-items: flex-start;
+  }
+  .step-num {
+    min-width: 32px; height: 32px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .step-content h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .step-content p { font-size: 0.83rem; color: #444; line-height: 1.6; }
+
+  /* ── TAG ── */
+  .tag {
+    display: inline-block;
+    background: var(--tag-bg);
+    color: var(--tag-fg);
+    font-family: 'Syne', sans-serif;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    margin: 0.15rem;
+  }
+  .tag.blue { background: var(--accent2); }
+  .tag.red { background: var(--accent); }
+  .tag.yellow { background: #c8a800; }
+
+  /* ── RESUMEN VISUAL ── */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 0.8rem;
+    margin: 1.2rem 0;
+  }
+  .summary-item {
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 1rem;
+    text-align: center;
+  }
+  .summary-item .icon { font-size: 1.6rem; margin-bottom: 0.4rem; }
+  .summary-item .label { font-family: 'Syne', sans-serif; font-size: 0.72rem; font-weight: 700; color: var(--mid); text-transform: uppercase; letter-spacing: 0.05em; }
+  .summary-item .value { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 800; }
+
+  /* ── NAVIGATION BUTTONS ── */
+  .nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2.5rem;
+    gap: 1rem;
+  }
+  .btn {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.8rem 1.6rem;
+    border: 2px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn:hover { background: var(--ink); color: var(--paper); }
+  .btn.primary { background: var(--ink); color: var(--paper); }
+  .btn.primary:hover { background: var(--accent); border-color: var(--accent); }
+  .btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+  /* ── PRINT ── */
+  @media print {
+    .nav-bar, .nav-buttons { display: none; }
+    .section { display: block !important; margin-bottom: 2rem; }
+    header::before { display: none; }
+  }
+
+  hr.divider {
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 1.5rem 0;
+  }
+
+  .callout {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 1.2rem 1.5rem;
+    margin: 1rem 0;
+    font-size: 0.88rem;
+  }
+  .callout strong { color: var(--highlight); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-tag">Taller Práctico · Conciencia Organizacional 3</div>
+  <h1>Cómo usar <span>IA de manera ética</span> para construir el Informe 2</h1>
+  <div class="header-meta">
+    <span><strong>Duración total:</strong> 3 horas (ajustable)</span>
+    <span><strong>Formato:</strong> Taller participativo</span>
+    <span><strong>Herramienta:</strong> Claude (claude.ai)</span>
+    <span><strong>Entregable:</strong> Propuesta Inicial de Modelo de Gobernanza</span>
+  </div>
+</header>
+
+<nav class="nav-bar">
+  <div class="nav-item active" onclick="show(0)"><span class="num">0</span> Intro</div>
+  <div class="nav-item" onclick="show(1)"><span class="num">1</span> Fundamentos</div>
+  <div class="nav-item" onclick="show(2)"><span class="num">2</span> Ética IA</div>
+  <div class="nav-item" onclick="show(3)"><span class="num">3</span> Metodología</div>
+  <div class="nav-item" onclick="show(4)"><span class="num">4</span> Práctica 1</div>
+  <div class="nav-item" onclick="show(5)"><span class="num">5</span> Práctica 2</div>
+  <div class="nav-item" onclick="show(6)"><span class="num">6</span> Práctica 3</div>
+  <div class="nav-item" onclick="show(7)"><span class="num">7</span> Cierre</div>
+</nav>
+
+<main>
+
+<!-- ═══ SECCIÓN 0: INTRO ═══ -->
+<div class="section visible" id="s0">
+  <div class="section-header">
+    <div class="section-num">00</div>
+    <div class="section-title-block">
+      <h2>Presentación del taller</h2>
+      <div class="duration">⏱ 10 minutos · Bienvenida y encuadre</div>
+    </div>
+  </div>
+
+  <div class="summary-grid">
+    <div class="summary-item"><div class="icon">🎯</div><div class="label">Objetivo</div><div class="value" style="font-size:0.85rem;">Producir el Informe 2</div></div>
+    <div class="summary-item"><div class="icon">🤖</div><div class="label">Herramienta</div><div class="value" style="font-size:0.85rem;">Claude (Anthropic)</div></div>
+    <div class="summary-item"><div class="icon">⚖️</div><div class="label">Enfoque</div><div class="value" style="font-size:0.85rem;">Uso ético y crítico</div></div>
+    <div class="summary-item"><div class="icon">✍️</div><div class="label">Producto</div><div class="value" style="font-size:0.85rem;">Documento Word final</div></div>
+    <div class="summary-item"><div class="icon">👥</div><div class="label">Modo</div><div class="value" style="font-size:0.85rem;">Equipo + individual</div></div>
+    <div class="summary-item"><div class="icon">🕐</div><div class="label">Duración</div><div class="value" style="font-size:0.85rem;">~3 horas</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">¿Qué vamos a hacer hoy?</div>
+    <p>Este taller tiene un objetivo concreto: aprender a usar la IA como <strong>herramienta de apoyo profesional</strong> para producir el Informe 2 de Consultoría. No se trata de que la IA haga el trabajo por ustedes, sino de aprender a <strong>dirigir, filtrar y perfeccionar</strong> su output para construir un entregable de calidad académica y consultora real.</p>
+  </div>
+
+  <div class="callout">
+    <strong>Regla de oro del taller:</strong> La IA es tu asistente de investigación y redacción, no tu autor. Tú eres el consultor. Tú decides, validas y firmas.
+  </div>
+
+  <div class="card">
+    <div class="card-label">Agenda del día</div>
+    <ul>
+      <li><strong>Bloque 1 (30 min):</strong> Fundamentos — cómo funciona Claude</li>
+      <li><strong>Bloque 2 (25 min):</strong> Ética en el uso de IA académica y profesional</li>
+      <li><strong>Bloque 3 (20 min):</strong> Metodología — cómo construir prompts efectivos</li>
+      <li><strong>Bloque 4 (35 min):</strong> Práctica 1 — Secciones 1 y 2 del informe</li>
+      <li><strong>Bloque 5 (35 min):</strong> Práctica 2 — Secciones 3, 4 y 5</li>
+      <li><strong>Bloque 6 (20 min):</strong> Práctica 3 — Integración y Recomendaciones finales</li>
+      <li><strong>Bloque 7 (15 min):</strong> Cierre, reflexión y próximos pasos</div></li>
+    </ul>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="btn" disabled>← Anterior</button>
+    <button class="btn primary" onclick="show(1)">Comenzar taller →</button>
+  </div>
+</div>
+
+<!-- ═══ SECCIÓN 1: FUNDAMENTOS ═══ -->
+<div class="section" id="s1">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <div class="section-title-block">
+      <h2>Fundamentos: ¿Qué es Claude y cómo funciona?</h2>
+      <div class="duration">⏱ 30 minutos · Teoría + demostración en vivo</div>
+    </div>
+  </div>
+
+  <div class="card accent">
+    <div class="card-label">Concepto clave</div>
+    <h3>¿Qué es un modelo de lenguaje grande (LLM)?</h3>
+    <p>Claude es un modelo de IA entrenado con enormes volúmenes de texto para predecir y generar lenguaje coherente. No "piensa" como humano — aplica patrones estadísticos. Por eso es bueno generando texto estructurado, pero puede cometer errores factuales que debes verificar.</p>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h4>Ingresa a claude.ai</h4>
+        <p>Crea una cuenta gratuita o usa la del equipo. La versión gratuita es suficiente para el taller. El plan Pro permite conversaciones más largas y documentos adjuntos.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h4>Anatomía de una conversación</h4>
+        <p>Cada conversación tiene <strong>contexto</strong> (Claude recuerda lo que le dijiste antes en el mismo chat). Si empiezas un chat nuevo, pierde esa memoria. Usa el mismo hilo para iterar sobre un tema.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h4>El modelo responde, tú refinas</h4>
+        <p>Rara vez el primer output es perfecto. El valor está en la iteración: pide ajustes, especifica el tono, añade contexto. Así es como un profesional usa IA.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <h4>Puedes subir archivos</h4>
+        <p>Claude puede leer el PDF del Informe 1 que ya tienen. Súbelo al inicio del chat para que tenga contexto de los hallazgos del diagnóstico — eso mejora radicalmente la calidad del output.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Demostración en vivo — hacer junto al facilitador</div>
+    <h3>Primera prueba: conocer la herramienta</h3>
+    <p>Abre Claude y escribe este mensaje de prueba para ver cómo responde:</p>
+  </div>
+
+  <div class="prompt-box">
+Hola. Soy estudiante universitario de administración de empresas en Colombia. Voy a pedirte ayuda para estructurar un informe de consultoría sobre gobernanza corporativa para una microempresa familiar del sector gastronómico. ¿Qué información necesitarías de mi parte para ayudarme mejor?
+  </div>
+
+  <div class="card green">
+    <div class="card-label">Qué observar en la respuesta</div>
+    <ul>
+      <li>¿El modelo pide contexto? Eso es buena señal — significa que está orientado a dar respuestas útiles, no genéricas.</li>
+      <li>¿La respuesta suena muy genérica? Entonces necesitamos darle más contexto específico.</li>
+      <li>¿Usa términos técnicos correctos de gobernanza? Evalúen si están bien empleados.</li>
+    </ul>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="btn" onclick="show(0)">← Anterior</button>
+    <button class="btn primary" onclick="show(2)">Siguiente →</button>
+  </div>
+</div>
+
+<!-- ═══ SECCIÓN 2: ÉTICA ═══ -->
+<div class="section" id="s2">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <div class="section-title-block">
+      <h2>Ética en el uso de IA</h2>
+      <div class="duration">⏱ 25 minutos · Discusión + casos</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Pregunta abre-debate:</strong> ¿Usar IA para hacer un informe académico es hacer trampa? ¿Por qué sí o por qué no? (5 minutos de discusión en grupo)
+  </div>
+
+  <div class="dos-donts">
+    <div class="do-box">
+      <h4>✅ USO ÉTICO (SÍ)</h4>
+      <ul>
+        <li>Usar IA para generar una primera estructura que tú revisas y ajustas</li>
+        <li>Pedirle que explique un concepto de gobernanza que no entiendes</li>
+        <li>Usarla para mejorar la redacción de algo que tú ya escribiste</li>
+        <li>Generar ideas que tú evalúas críticamente antes de incluir</li>
+        <li>Buscar ejemplos de buenas prácticas para comparar con tu caso</li>
+        <li>Verificar coherencia lógica entre secciones del informe</li>
+      </ul>
+    </div>
+    <div class="dont-box">
+      <h4>❌ USO NO ÉTICO (NO)</h4>
+      <ul>
+        <li>Copiar y pegar el output sin leerlo ni validarlo</li>
+        <li>Presentar como propio un análisis que la IA hizo sin tu criterio</li>
+        <li>No verificar datos o citas que la IA menciona (puede inventarlas)</li>
+        <li>Pedirle que "invente" información sobre tu empresa real</li>
+        <li>Usar IA para evadir aprender el contenido del curso</li>
+        <li>No declarar el uso de IA si el docente lo requiere</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="ethics-box">
+    <div class="ethics-icon">⚠️</div>
+    <h4>ALUCINACIONES: El riesgo principal</h4>
+    <p>Claude puede generar información falsa con total confianza. Ejemplos comunes:</p>
+    <ul>
+      <li>Citar autores o leyes que no existen</li>
+      <li>Dar estadísticas inventadas</li>
+      <li>Confundir conceptos similares</li>
+      <li>Adaptar mal marcos teóricos al contexto colombiano</li>
+    </ul>
+    <p style="margin-top: 0.6rem;"><strong>Regla:</strong> Cualquier dato numérico, cita o referencia legal que Claude mencione DEBE ser verificado en fuentes primarias antes de incluirlo en el informe.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Marco ético para el trabajo académico con IA</div>
+    <h3>Los 3 principios del taller</h3>
+    <ul style="margin-top: 0.5rem;">
+      <li style="margin-bottom: 0.8rem;"><strong>1. Transparencia:</strong> Si usas IA, sé capaz de explicar qué hizo la IA y qué hiciste tú. No hay nada que ocultar cuando el uso es legítimo.</li>
+      <li style="margin-bottom: 0.8rem;"><strong>2. Criterio propio:</strong> La IA propone, tú decides. Aplica tu conocimiento del curso, de la empresa y del contexto colombiano para aceptar, modificar o rechazar cada output.</li>
+      <li><strong>3. Valor agregado:</strong> El informe debe reflejar tu análisis. La IA te ayuda a estructurar y redactar; el diagnóstico, el juicio profesional y las recomendaciones son tuyas.</li>
+    </ul>
+  </div>
+
+  <div class="ethics-box">
+    <div class="ethics-icon">🌍</div>
+    <h4>Contexto colombiano: una consideración importante</h4>
+    <p>Claude fue entrenado principalmente con datos en inglés y de contextos globales. Los marcos de gobernanza que sugiere por defecto pueden no ser apropiados para microempresas colombianas del sector informal o semiformal. Siempre ancla sus propuestas al contexto real de tu empresa: tamaño, sector, recursos, cultura organizacional y normativa colombiana (Código de Comercio, Cámara de Comercio, etc.).</p>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="btn" onclick="show(1)">← Anterior</button>
+    <button class="btn primary" onclick="show(3)">Siguiente →</button>
+  </div>
+</div>
+
+<!-- ═══ SECCIÓN 3: METODOLOGÍA ═══ -->
+<div class="section" id="s3">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <div class="section-title-block">
+      <h2>Metodología: Cómo construir prompts efectivos</h2>
+      <div class="duration">⏱ 20 minutos · Teoría + ejercicio rápido</div>
+    </div>
+  </div>
+
+  <div class="card accent">
+    <div class="card-label">Concepto central</div>
+    <h3>La anatomía de un buen prompt</h3>
+    <p>Un prompt es la instrucción que le das a la IA. Cuanto más específico y contextualizado, mejor el resultado. Un prompt pobre = output genérico e inútil.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Componentes de un prompt profesional</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">R</div>
+        <div class="step-content">
+          <h4>ROL — ¿Quién eres? ¿Qué rol asume Claude?</h4>
+          <p>"Eres un consultor de gobierno corporativo con experiencia en microempresas colombianas..."</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">C</div>
+        <div class="step-content">
+          <h4>CONTEXTO — ¿Cuál es la situación?</h4>
+          <p>"La empresa es un restaurante familiar en Chocó, tiene 8 empleados, factura aproximadamente X al mes, no tiene ningún órgano de gobierno formal..."</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">T</div>
+        <div class="step-content">
+          <h4>TAREA — ¿Qué quieres exactamente?</h4>
+          <p>"Propón los órganos de gobierno más adecuados para esta empresa, justificando cada uno..."</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">F</div>
+        <div class="step-content">
+          <h4>FORMATO — ¿Cómo quieres el output?</h4>
+          <p>"Redacta en prosa académica con subtítulos, en español, tono formal pero accesible, aproximadamente 400 palabras por sección."</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card green">
+    <div class="card-label">Técnica avanzada: el prompt maestro de contexto</div>
+    <h3>Alimenta a Claude con todo el contexto al inicio</h3>
+    <p>En lugar de hacer muchas preguntas pequeñas, abre cada sesión con un prompt largo que establezca todo el contexto. Esto mejora todos los outputs posteriores en ese chat.</p>
+  </div>
+
+  <div class="prompt-box">
+Actúa como consultor de gobierno corporativo especializado en microempresas colombianas del sector gastronómico.
+
+EMPRESA: <span class="variable">[nombre de tu empresa]</span>
+SECTOR: Restaurante familiar
+UBICACIÓN: <span class="variable">[ciudad/municipio]</span>
+TAMAÑO: <span class="variable">[N empleados, facturación aprox.]</span>
+ANTIGÜEDAD: <span class="variable">[años en operación]</span>
+SITUACIÓN ACTUAL: <span class="variable">[resumen de los hallazgos del Informe 1]</span>
+PROBLEMA PRINCIPAL DE GOBERNANZA: <span class="variable">[ej: decisiones concentradas en el dueño, sin procesos formales, conflictos familiares en la dirección...]</span>
+
+A partir de ahora, todas mis preguntas serán sobre el Informe 2 de Consultoría: Propuesta Inicial de Modelo de Gobernanza. Confirma que entendiste el contexto y espera mi primera solicitud.
+  </div>
+
+  <div class="ethics-box">
+    <div class="ethics-icon">💡</div>
+    <h4>Truco clave: la iteración inteligente</h4>
+    <p>Cuando Claude te dé un output, no lo aceptes ni rechaces de inmediato. Aplica este proceso:</p>
+    <ul>
+      <li><strong>Lee críticamente:</strong> ¿Es relevante para tu empresa específica?</li>
+      <li><strong>Marca lo útil:</strong> Señala qué partes sirven</li>
+      <li><strong>Pide ajustes:</strong> "Ajusta el punto 2 para una empresa sin capacidad de contratar directivos externos" o "Hazlo más breve y directo"</li>
+      <li><strong>Integra con criterio:</strong> Fusiona el output de IA con tu propio análisis del Informe 1</li>
+    </ul>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="btn" onclick="show(2)">← Anterior</button>
+    <button class="btn primary" onclick="show(4)">Práctica 1 →</button>
+  </div>
+</div>
+
+<!-- ═══ SECCIÓN 4: PRÁCTICA 1 ═══ -->
+<div class="section" id="s4">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <div class="section-title-block">
+      <h2>Práctica 1 · Secciones 1 y 2 del informe</h2>
+      <div class="duration">⏱ 35 minutos · Trabajo en equipo + plenaria rápida</div>
+    </div>
+  </div>
+
+  <div class="card accent">
+    <div class="card-label">Objetivo de este bloque</div>
+    <p>Generar los primeros dos capítulos del Informe 2: <strong>Definición de órganos de gobierno</strong> y <strong>Funciones, deberes y derechos</strong>.</p>
+  </div>
+
+  <hr class="divider">
+  <div style="margin-bottom: 0.5rem;"><span class="tag red">Sección 1</span> <span class="tag">Órganos de Gobierno</span></div>
+
+  <div class="card">
+    <div class="card-label">Paso 1 — Activar contexto (ya lo hiciste en el bloque anterior)</div>
+    <p>Si empiezas un chat nuevo, pega primero el <strong>prompt maestro de contexto</strong> con los datos de tu empresa. Luego continúa con este prompt:</p>
+  </div>
+
+  <div class="prompt-box">
+Para la Sección 1 del Informe 2, necesito que identifiques y describes los órganos de gobierno más apropiados para esta empresa.
+
+Considera:
+- El tamaño y capacidad real de la empresa (microempresa familiar)
+- Los hallazgos del diagnóstico que te compartí
+- Prácticas de gobierno corporativo adaptadas al contexto colombiano
+- Que los órganos sean implementables, no solo teóricos
+
+Para cada órgano propuesto incluye:
+1. Nombre del órgano
+2. Justificación de por qué se necesita (conectado al diagnóstico)
+3. Breve descripción de su naturaleza y alcance
+
+Redacta en prosa académica, español formal, aprox. 500 palabras totales.
+  </div>
+
+  <div class="ethics-box">
+    <div class="ethics-icon">🔍</div>
+    <h4>Verificación crítica para esta sección</h4>
+    <ul>
+      <li>¿Los órganos propuestos son realistas para el tamaño de la empresa?</li>
+      <li>¿Responden a problemas reales que identificaron en el Informe 1?</li>
+      <li>¿El lenguaje y los marcos citados aplican al contexto colombiano?</li>
+      <li>Si menciona leyes o normas, ¿existen realmente?</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+  <div style="margin-bottom: 0.5rem;"><span class="tag blue">Sección 2</span> <span class="tag">Funciones y Responsabilidades</span></div>
+
+  <div class="prompt-box">
+Ahora desarrolla la Sección 2: Funciones, deberes y derechos de cada órgano que propusiste.
+
+Para cada órgano, estructura así:
+- Funciones principales (qué hace)
+- Responsabilidades y deberes (qué debe garantizar)
+- Derechos y atribuciones (qué puede decidir o exigir)
+
+Asegúrate de que estas funciones respondan directamente a los retos del diagnóstico. Si en el diagnóstico se identificó <span class="variable">[problema específico]</span>, debe verse reflejado en las funciones propuestas.
+
+Redacta en prosa con subtítulos por órgano, aprox. 600 palabras totales.
+  </div>
+
+  <div class="card green">
+    <div class="card-label">Actividad grupal — 10 minutos</div>
+    <h3>Cada equipo comparte: ¿qué cambiarían del output?</h3>
+    <ul>
+      <li>Un equipo lee un fragmento del output que recibió</li>
+      <li>El grupo identifica: ¿qué está bien? ¿qué falta? ¿qué no aplica?</li>
+      <li>Practica pedirle a Claude ese ajuste específico</li>
+    </ul>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="btn" onclick="show(3)">← Anterior</button>
+    <button class="btn primary" onclick="show(5)">Práctica 2 →</button>
+  </div>
+</div>
+
+<!-- ═══ SECCIÓN 5: PRÁCTICA 2 ═══ -->
+<div class="section" id="s5">
+  <div class="section-header">
+    <div class="section-num">05</div>
+    <div class="section-title-block">
+      <h2>Práctica 2 · Secciones 3, 4 y 5 del informe</h2>
+      <div class="duration">⏱ 35 minutos · Trabajo individual/en equipo</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+  <div style="margin-bottom: 0.5rem;"><span class="tag">Sección 3</span> <span class="tag blue">Perfil de integrantes</span></div>
+
+  <div class="prompt-box">
+Sección 3: Define el perfil ideal de los integrantes para cada órgano de gobierno propuesto.
+
+Para cada órgano incluye:
+- Formación profesional recomendada
+- Experiencia mínima deseable
+- Conocimientos técnicos clave
+- Habilidades blandas necesarias
+- Criterios de diversidad (si aplica al tamaño de la empresa)
+
+Importante: adapta los perfiles a la realidad de una microempresa. No propongas perfiles que requieran profesionales que la empresa no puede atraer ni pagar. Sé pragmático.
+
+Redacta en prosa con subtítulos, aprox. 400 palabras.
+  </div>
+
+  <hr class="divider">
+  <div style="margin-bottom: 0.5rem;"><span class="tag">Sección 4</span> <span class="tag red">Estructura de toma de decisiones</span></div>
+
+  <div class="prompt-box">
+Sección 4: Diseña la estructura para la toma de decisiones de los órganos propuestos.
+
+Cubre los siguientes elementos de forma ordenada:
+1. Manejo y acceso a la información (quién accede a qué)
+2. Periodicidad de reuniones (con justificación según el tipo de órgano)
+3. Participación de expertos o asesores externos
+4. Temas fijos y recurrentes en agenda
+5. Mecanismos de votación (mayoría simple, cualificada, consenso...)
+6. Estrategias de seguimiento y evaluación del desempeño
+
+Recuerda: esta es una microempresa. Las reuniones deben ser viables y los mecanismos sencillos pero efectivos.
+
+Redacta en prosa con subtítulos para cada elemento, aprox. 700 palabras.
+  </div>
+
+  <hr class="divider">
+  <div style="margin-bottom: 0.5rem;"><span class="tag">Sección 5</span> <span class="tag yellow">Conflictos de interés</span></div>
+
+  <div class="prompt-box">
+Sección 5: Gestión de conflictos de interés.
+
+Desarrolla:
+1. Conductas esperadas de los miembros (código de conducta básico)
+2. Conductas no permitidas (con ejemplos concretos relevantes para empresa familiar)
+3. Mecanismos de prevención de conflictos de interés
+4. Procedimientos para identificar y gestionar un conflicto cuando aparece
+5. Sanciones proporcionales al tipo de infracción
+6. Mecanismo de resolución (mediación, escalamiento, etc.)
+
+Este punto es especialmente sensible en empresas familiares colombianas donde los roles de propietario, gerente y familiar se mezclan. Hazlo relevante para ese contexto.
+
+Redacta en prosa formal, aprox. 600 palabras.
+  </div>
+
+  <div class="ethics-box">
+    <div class="ethics-icon">💬</div>
+    <h4>Pregunta de reflexión — hacer en pausa</h4>
+    <p>Después de recibir el output de la Sección 5, discute con tu equipo: ¿Alguno de estos conflictos de interés se vio reflejado en el diagnóstico del Informe 1? ¿La propuesta de Claude conecta con la realidad que observaron en la empresa? Si no, ¿cómo ajustarían el prompt?</p>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="btn" onclick="show(4)">← Anterior</button>
+    <button class="btn primary" onclick="show(6)">Práctica 3 →</button>
+  </div>
+</div>
+
+<!-- ═══ SECCIÓN 6: PRÁCTICA 3 ═══ -->
+<div class="section" id="s6">
+  <div class="section-header">
+    <div class="section-num">06</div>
+    <div class="section-title-block">
+      <h2>Práctica 3 · Integración y Recomendaciones finales</h2>
+      <div class="duration">⏱ 20 minutos · Síntesis y revisión del documento</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Objetivo</div>
+    <p>Generar las Recomendaciones Finales y hacer una revisión de coherencia de todo el informe usando IA como "revisor".</p>
+  </div>
+
+  <hr class="divider">
+  <div style="margin-bottom: 0.5rem;"><span class="tag red">Recomendaciones finales</span></div>
+
+  <div class="prompt-box">
+Ahora redacta las Recomendaciones Finales del equipo asesor para la implementación del modelo de gobernanza propuesto.
+
+Las recomendaciones deben:
+- Ser graduales (no proponer todo de una sola vez)
+- Considerar la capacidad operativa real de la empresa
+- Respetar la cultura organizacional (empresa familiar, sector gastronómico)
+- Responder al contexto sectorial colombiano
+- Tener un horizonte temporal claro (corto, mediano y largo plazo)
+- Indicar factores críticos de éxito y posibles obstáculos
+
+Formato: 3-5 recomendaciones desarrolladas en prosa, aprox. 600 palabras totales.
+  </div>
+
+  <hr class="divider">
+  <div style="margin-bottom: 0.5rem;"><span class="tag blue">Revisión de coherencia</span></div>
+
+  <div class="card">
+    <div class="card-label">Usar IA como revisor — técnica avanzada</div>
+    <p>Una vez tengas todas las secciones redactadas, usa Claude para hacer una revisión cruzada de coherencia:</p>
+  </div>
+
+  <div class="prompt-box">
+Tengo el borrador completo del Informe 2. Por favor revísalo con estos criterios:
+
+1. ¿Las secciones son coherentes entre sí? (ej. ¿los perfiles de la Sección 3 son alcanzables dado lo que se propone en Sección 1?)
+2. ¿Las propuestas responden a los hallazgos del diagnóstico?
+3. ¿Hay contradicciones o inconsistencias entre secciones?
+4. ¿El tono y nivel académico es uniforme en todo el documento?
+5. ¿Las recomendaciones finales son consistentes con todo lo anterior?
+
+Dame un listado de observaciones concretas, no reescribas el texto todavía.
+  </div>
+
+  <div class="card green">
+    <div class="card-label">Producción del documento final</div>
+    <h3>Del chat al Word</h3>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>Consolida en un documento de texto</h4>
+          <p>Copia cada sección ya revisada en un documento Word. Aplica el formato del curso: Times New Roman 12, interlineado 1.5, justificado.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>Revisión humana obligatoria</h4>
+          <p>Léelo completo. Cada integrante del equipo debe poder explicar con sus palabras lo que dice cualquier párrafo. Si no puedes explicarlo, no lo incluyas.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>Verifica referencias</h4>
+          <p>Si Claude mencionó autores, normas o datos, busca la fuente original. No incluyas nada que no puedas citar correctamente en APA 7.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="btn" onclick="show(5)">← Anterior</button>
+    <button class="btn primary" onclick="show(7)">Cierre →</button>
+  </div>
+</div>
+
+<!-- ═══ SECCIÓN 7: CIERRE ═══ -->
+<div class="section" id="s7">
+  <div class="section-header">
+    <div class="section-num">07</div>
+    <div class="section-title-block">
+      <h2>Cierre y reflexión final</h2>
+      <div class="duration">⏱ 15 minutos · Plenaria + compromisos</div>
+    </div>
+  </div>
+
+  <div class="card accent">
+    <div class="card-label">Preguntas de cierre para discutir en grupo</div>
+    <ul>
+      <li style="margin-bottom: 0.6rem;">¿Qué fue lo más útil de usar IA en este proceso?</li>
+      <li style="margin-bottom: 0.6rem;">¿En qué momento el output de Claude fue insuficiente o incorrecto?</li>
+      <li style="margin-bottom: 0.6rem;">¿Cómo se aseguraron de que el informe sea "de ustedes" y no "de la IA"?</li>
+      <li>¿Cómo usarían esta herramienta en un trabajo de consultoría real?</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Resumen de lo aprendido hoy</div>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem;">
+      <span class="tag">Prompt con contexto</span>
+      <span class="tag blue">Rol + Contexto + Tarea + Formato</span>
+      <span class="tag red">Verificación crítica</span>
+      <span class="tag">Iteración inteligente</span>
+      <span class="tag blue">Alucinaciones = verificar siempre</span>
+      <span class="tag">IA como asistente, no autor</span>
+      <span class="tag red">Criterio propio es irreemplazable</span>
+      <span class="tag">Coherencia entre secciones</span>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Para llevar:</strong> La IA no reemplaza el criterio profesional — lo amplifica. Un consultor que sabe usar IA produce en 2 horas lo que antes tomaba 8. Pero la calidad final depende de tu conocimiento del contexto, tu juicio crítico y tu capacidad de comunicar ideas con claridad. Eso la IA no lo tiene.
+  </div>
+
+  <div class="card green">
+    <div class="card-label">Próximos pasos — compromisos del equipo</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">✓</div>
+        <div class="step-content">
+          <h4>Esta semana</h4>
+          <p>Cada integrante trabaja su sección usando las técnicas del taller. Comparten los prompts que usaron para que el equipo aprenda.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">✓</div>
+        <div class="step-content">
+          <h4>Antes de entregar</h4>
+          <p>Una sesión grupal de revisión cruzada. Usan a Claude como revisor de coherencia pero la decisión final es del equipo.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">✓</div>
+        <div class="step-content">
+          <h4>Formato final</h4>
+          <p>Times New Roman 12, justificado, APA 7. Todas las referencias verificadas en fuentes primarias.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 2rem; text-align: center; padding: 2rem; background: var(--ink); color: var(--paper);">
+    <div style="font-family: 'Syne', sans-serif; font-size: 0.7rem; letter-spacing: 0.15em; color: rgba(245,240,232,0.5); margin-bottom: 0.5rem;">TALLER DISEÑADO PARA</div>
+    <div style="font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700;">Conciencia Organizacional 3 · CEIPA</div>
+    <div style="font-size: 0.8rem; color: rgba(245,240,232,0.6); margin-top: 0.4rem;">Informe 2: Propuesta Inicial de Modelo de Gobernanza</div>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="btn" onclick="show(6)">← Anterior</button>
+    <button class="btn primary" onclick="show(0)">↺ Volver al inicio</button>
+  </div>
+</div>
+
+</main>
+
+<script>
+  const sections = document.querySelectorAll('.section');
+  const navItems = document.querySelectorAll('.nav-item');
+  let current = 0;
+
+  function show(n) {
+    sections[current].classList.remove('visible');
+    navItems[current].classList.remove('active');
+    current = n;
+    sections[current].classList.add('visible');
+    navItems[current].classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
